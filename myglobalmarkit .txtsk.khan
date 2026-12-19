@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Global Market | Easypaisa + Firebase</title>
+<style>
+:root{
+  --gold-light:#ffe28a;--gold-main:#d4a338;--gold-dark:#8a6213;
+  --bg-dark:#070709;--bg-card:#121216;--white:#f8f6f0;--muted:#c9c2b2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--white);font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#09090b;border-bottom:1px solid #4b3917}
+.brand h1{margin:0;font-size:22px;color:var(--gold-light)}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.manager{text-align:right;color:var(--gold-light);font-size:13px}
+.manager span{display:block;color:var(--muted);margin-top:4px}
+nav{background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-main));padding:12px 5%;display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#171107;font-weight:bold;text-decoration:none;font-size:14px}
+section{padding:30px 5%;max-width:960px;margin:auto}
+h2{color:var(--gold-light);text-align:center}
+.card{background:var(--bg-card);border:1px solid #493719;border-radius:12px;padding:20px;margin-bottom:20px}
+.notice{background:#1b160c;border:1px solid var(--gold-main);border-radius:8px;padding:12px;color:var(--gold-light);font-size:14px;line-height:1.6;margin-bottom:14px}
+label{display:block;margin:10px 0 5px;color:var(--gold-light);font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #65502b;background:#17171b;color:#fff;font-size:15px}
+.btn{background:linear-gradient(120deg,var(--gold-light),var(--gold-main));color:#171107;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:12px}
+.btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--gold-main);padding:10px 16px;border-radius:7px;cursor:pointer;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.order-row{border-bottom:1px solid #403117;padding:10px 0;font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.highlight{color:var(--gold-light);font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🌍 My Global Market</h1>
+    <p>Buy • Sell • 5% Commission Protected Marketplace</p>
+  </div>
+  <div class="manager">
+    Management Officer: Shehzaad Khan
+    <span>WhatsApp / Easypaisa: 0312 9438890</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#order">Place Order (Escrow)</a>
+  <a href="#seller">Open Shop (PKR 1,000)</a>
+  <a href="#admin">Admin Ledger (Orders)</a>
+</nav>
+
+<section id="order">
+  <h2>Place Order — Commission First Payment</h2>
+  <div class="card">
+    <div class="notice">
+      <strong>Payment Instruction (Easypaisa Escrow):</strong><br>
+      Send <strong>100% order amount</strong> to Easypaisa: <strong>0312 9438890 (Shehzaad Khan)</strong>.<br>
+      Once verified, <strong>5% platform commission</strong> is deducted first and the remaining <strong>95%</strong> is released to the seller.
+    </div>
+
+    <label>Buyer Name</label>
+    <input id="buyerName" placeholder="Your full name">
+
+    <label>Seller / Shop Name</label>
+    <input id="sellerShop" placeholder="Shop name you are buying from">
+
+    <label>Seller Easypaisa / Bank Number (for 95% payout)</label>
+    <input id="sellerAccount" placeholder="e.g. 03XX-XXXXXXX">
+
+    <label>Product Details</label>
+    <input id="productName" placeholder="Product name & quantity">
+
+    <label>Total Order Amount (PKR)</label>
+    <input id="orderAmount" type="number" min="1" placeholder="e.g. 10000" oninput="calcSplit()">
+
+    <div id="splitPreview" class="notice" style="display:none;margin-top:12px"></div>
+
+    <label>Easypaisa Transaction ID (TID)</label>
+    <input id="paymentTid" placeholder="Enter your Easypaisa TID after sending payment">
+
+    <button class="btn" onclick="submitOrder()">Submit Order & Save to Firebase</button>
+    <p id="orderStatus" class="small"></p>
+  </div>
+</section>
+
+<section id="seller">
+  <h2>Open a Shop (Entry Fee: PKR 1,000)</h2>
+  <div class="card">
+    <div class="notice">
+      Shop opening entry fee: <strong>PKR 1,000</strong> (one-time) + <strong>5% commission</strong> on sales.<br>
+      Send PKR 1,000 to Easypaisa <strong>0312 9438890</strong> and enter TID below.
+    </div>
+    <label>Shopkeeper Name</label>
+    <input id="shopOwner" placeholder="Full name">
+    <label>Shop Name</label>
+    <input id="newShopName" placeholder="Your shop name">
+    <label>Easypaisa Number (for receiving 95% payouts)</label>
+    <input id="shopPayoutNo" placeholder="03XX-XXXXXXX">
+    <label>PKR 1,000 Fee TID</label>
+    <input id="shopFeeTid" placeholder="Transaction ID">
+    <button class="btn" onclick="submitShop()">Submit Shop Application</button>
+  </div>
+</section>
+
+<section id="admin">
+  <h2>Admin Order Ledger (Commission Tracker)</h2>
+  <div class="card">
+    <p class="small">Orders saved in Firebase appear here with automatic 5% commission and 95% seller payout calculation.</p>
+    <button class="btn-outline" onclick="loadOrders()">Refresh Orders from Firebase</button>
+    <div id="ordersList" style="margin-top:14px">Loading orders...</div>
+  </div>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 👇 یہاں اپنے Firebase پروجیکٹ کی Keys لگائیں
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const WHATSAPP = "923129438890";
+const COMMISSION_RATE = 0.05;
+
+window.calcSplit = function() {
+  const amt = Number(document.getElementById("orderAmount").value || 0);
+  const box = document.getElementById("splitPreview");
+  if (amt > 0) {
+    const comm = Math.round(amt * COMMISSION_RATE);
+    const sellerPay = amt - comm;
+    box.style.display = "block";
+    box.innerHTML = `Total Paid: <strong>PKR ${amt.toLocaleString()}</strong> | Your Commission (5%): <strong>PKR ${comm.toLocaleString()}</strong> | Seller Payout (95%): <strong>PKR ${sellerPay.toLocaleString()}</strong>`;
+  } else {
+    box.style.display = "none";
+  }
+};
+
+window.submitOrder = async function() {
+  const buyerName = document.getElementById("buyerName").value.trim();
+  const sellerShop = document.getElementById("sellerShop").value.trim();
+  const sellerAccount = document.getElementById("sellerAccount").value.trim();
+  const productName = document.getElementById("productName").value.trim();
+  const totalAmount = Number(document.getElementById("orderAmount").value);
+  const paymentTid = document.getElementById("paymentTid").value.trim();
+
+  if (!buyerName || !sellerShop || !productName || !totalAmount || !paymentTid) {
+    alert("براہ کرم تمام خانے اور Easypaisa TID درج کریں۔");
+    return;
+  }
+
+  const commission = Math.round(totalAmount * COMMISSION_RATE);
+  const sellerPayout = totalAmount - commission;
+
+  try {
+    await addDoc(collection(db, "orders"), {
+      buyerName, sellerShop, sellerAccount, productName,
+      totalAmount, commission, sellerPayout, paymentTid,
+      status: "Pending Verification",
+      createdAt: serverTimestamp()
+    });
+    document.getElementById("orderStatus").textContent = "آرڈر Firebase میں محفوظ ہو گیا ہے!";
+    const msg = `New Order - My Global Market\nBuyer: ${buyerName}\nShop: ${sellerShop}\nProduct: ${productName}\nTotal: PKR ${totalAmount}\n5% Commission: PKR ${commission}\n95% Seller Payout: PKR ${sellerPayout}\nSeller Acct: ${sellerAccount}\nEasypaisa TID: ${paymentTid}`;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+    window.loadOrders();
+  } catch (e) {
+    alert("Firebase error: پہلے firebaseConfig میں اپنی Keys لگائیں۔");
+  }
+};
+
+window.submitShop = async function() {
+  const owner = document.getElementById("shopOwner").value.trim();
+  const shopName = document.getElementById("newShopName").value.trim();
+  const payoutNo = document.getElementById("shopPayoutNo").value.trim();
+  const feeTid = document.getElementById("shopFeeTid").value.trim();
+
+  if (!owner || !shopName || !payoutNo || !feeTid) {
+    alert("براہ کرم دکان کی تمام تفصیلات اور 1000 روپے فیس کا TID درج کریں۔");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "shops"), {
+      owner, shopName, payoutNo, entryFee: 1000, feeTid,
+      status: "Pending Approval",
+      createdAt: serverTimestamp()
+    });
+    const msg = `Shop Application (PKR 1,000 Fee Paid)\nOwner: ${owner}\nShop: ${shopName}\nPayout No: ${payoutNo}\nTID: ${feeTid}`;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  } catch (e) {
+    alert("Firebase error: پہلے firebaseConfig میں اپنی Keys لگائیں۔");
+  }
+};
+
+window.loadOrders = async function() {
+  const el = document.getElementById("ordersList");
+  try {
+    const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      el.innerHTML = "<p class='small'>No orders yet.</p>";
+      return;
+    }
+    el.innerHTML = snap.docs.map(d => {
+      const o = d.data();
+      return `<div class="order-row">
+        <span class="highlight">${o.productName}</span> (${o.sellerShop}) — Buyer: ${o.buyerName}<br>
+        Total: PKR ${o.totalAmount} | <span class="highlight">5% Commission: PKR ${o.commission}</span> | Seller (95%): PKR ${o.sellerPayout} (${o.sellerAccount || "N/A"})<br>
+        <span class="small">TID: ${o.paymentTid} • Status: ${o.status}</span>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    el.innerHTML = "<p class='small'>Firebase connect ہونے کے بعد تمام آرڈرز یہاں نظر آئیں گے۔</p>";
+  }
+};
+
+window.loadOrders();
+</script>
+</body>
+</html>
