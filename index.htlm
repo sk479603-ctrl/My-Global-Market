@@ -1,1 +1,1023 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>My Global Market | Shop Worldwide</title>
+<meta name="description" content="Buy, Sell and Grow Globally with My Global Market.">
+<style>
+:root{
+--black:#080808;
+--dark:#111;
+--card:#171717;
+--gold:#d4a338;
+--lightgold:#ffe28a;
+--white:#fff;
+--muted:#bdbdbd;
+--border:rgba(212,163,56,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--black);
+color:var(--white);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1200px,94%);margin:auto}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.topbar{
+background:#050505;
+border-bottom:1px solid var(--border);
+padding:8px 0;
+font-size:13px;
+color:var(--lightgold);
+}
+.topbar .container{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+.header{padding:18px 0;border-bottom:1px solid var(--border)}
+.header-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px;
+flex-wrap:wrap;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:38px;color:var(--gold)}
+.logo h1{font-size:25px;color:var(--lightgold);line-height:1.2}
+.logo small{color:#ddd;font-size:12px}
+.search{display:flex;flex:1;max-width:470px;min-width:220px}
+.search input{
+width:100%;
+padding:13px;
+border:1px solid var(--gold);
+background:#fff;
+color:#111;
+border-radius:7px 0 0 7px;
+outline:none;
+}
+.search button{
+padding:0 18px;
+border:0;
+background:var(--gold);
+color:#111;
+border-radius:0 7px 7px 0;
+font-weight:bold;
+}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+display:inline-block;
+padding:10px 16px;
+border:1px solid var(--gold);
+border-radius:6px;
+background:transparent;
+color:var(--lightgold);
+font-weight:bold;
+}
+.btn:hover{background:var(--lightgold);color:#111}
+.btn-gold{background:var(--gold);color:#111}
+.btn-gold:hover{background:var(--lightgold)}
+.btn-small{padding:7px 11px;font-size:13px}
+.nav{background:#111;border-bottom:2px solid var(--gold)}
+.nav-inner{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+}
+.nav a{padding:12px 14px;font-size:14px;color:#eee}
+.nav a:hover,.nav a.active{background:var(--gold);color:#111}
+.hero{
+padding:58px 0;
+background:
+radial-gradient(circle at 20% 45%,#4b3512 0,transparent 38%),
+linear-gradient(120deg,#080808,#19150d,#080808);
+border-bottom:1px solid var(--border);
+}
+.hero-inner{
+display:grid;
+grid-template-columns:1.15fr .85fr;
+gap:30px;
+align-items:center;
+}
+.hero h2{
+font-size:clamp(38px,6vw,66px);
+line-height:1.1;
+color:var(--lightgold);
+margin:12px 0;
+}
+.hero p{color:#eee;font-size:18px;margin-bottom:18px}
+.hero-visual{
+min-height:300px;
+padding:25px;
+border:1px solid var(--gold);
+border-radius:18px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:radial-gradient(circle,#4a3512,#111 68%);
+}
+.globe{font-size:105px;filter:drop-shadow(0 0 18px #d4a338)}
+.hero-visual strong{font-size:25px;color:var(--lightgold)}
+.commission{
+margin-top:15px;
+border:2px solid var(--gold);
+border-radius:50%;
+padding:14px;
+color:var(--lightgold);
+font-size:26px;
+font-weight:bold;
+line-height:1.2;
+}
+.commission small{font-size:12px}
+.section{padding:48px 0}
+.section-title{
+text-align:center;
+font-size:30px;
+color:var(--lightgold);
+margin-bottom:25px;
+}
+.section-sub{
+text-align:center;
+color:var(--muted);
+margin:-15px 0 25px;
+}
+.categories{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:14px;
+}
+.category{
+display:block;
+text-align:center;
+padding:20px 10px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--card);
+transition:.2s;
+}
+.category:hover{border-color:var(--lightgold);transform:translateY(-4px)}
+.category span{display:block;font-size:36px}
+.category strong{font-size:14px}
+.features{
+background:#111;
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+}
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.feature{text-align:center;padding:22px 8px}
+.feature span{font-size:30px}
+.feature h3{color:var(--lightgold);font-size:16px}
+.feature p{font-size:13px;color:var(--muted)}
+.filters{
+display:flex;
+justify-content:center;
+gap:9px;
+flex-wrap:wrap;
+margin-bottom:24px;
+}
+.filters button{
+padding:8px 15px;
+border:1px solid var(--gold);
+border-radius:22px;
+background:transparent;
+color:var(--lightgold);
+}
+.filters button.selected,.filters button:hover{
+background:var(--gold);
+color:#111;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:17px;
+}
+.product{
+overflow:hidden;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--card);
+}
+.product-image{
+height:165px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(140deg,#292929,#111);
+font-size:65px;
+}
+.product-info{padding:14px}
+.product-info h3{font-size:16px;margin-bottom:4px}
+.product-info p{font-size:13px;color:var(--muted)}
+.price{font-size:20px;color:var(--lightgold);font-weight:bold;margin:8px 0}
+.product-info button{width:100%;margin-top:7px}
+.panel{
+padding:24px;
+margin-bottom:20px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--card);
+}
+.panel h3{color:var(--lightgold);margin-bottom:12px}
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+.field label{display:block;font-size:14px;margin-bottom:5px;color:#ddd}
+.field input,.field select,.field textarea{
+width:100%;
+padding:12px;
+border:1px solid #555;
+border-radius:6px;
+background:#090909;
+color:#fff;
+}
+.field textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+.notice{
+padding:12px;
+margin:14px 0;
+border-left:3px solid var(--gold);
+background:#251d0d;
+color:#eee;
+font-size:14px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.stat{
+padding:18px;
+text-align:center;
+border:1px solid var(--border);
+border-radius:9px;
+background:#0b0b0b;
+}
+.stat strong{display:block;font-size:25px;color:var(--lightgold)}
+.hidden{display:none!important}
+.cart-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #333;
+}
+.cart-total{
+text-align:right;
+padding:16px 0;
+font-size:20px;
+color:var(--lightgold);
+}
+.footer{
+padding:40px 0 18px;
+background:#050505;
+border-top:2px solid var(--gold);
+}
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+.footer h3{color:var(--lightgold);margin-bottom:12px}
+.footer p,.footer a{font-size:14px;color:#bbb}
+.footer a{display:block;margin:6px 0}
+.copyright{
+margin-top:25px;
+padding-top:17px;
+border-top:1px solid #333;
+text-align:center;
+font-size:13px;
+color:#999;
+}
+.whatsapp{
+position:fixed;
+right:17px;
+bottom:17px;
+z-index:10;
+padding:12px 17px;
+border-radius:30px;
+background:#168c48;
+color:white;
+font-weight:bold;
+}
+.modal{
+position:fixed;
+inset:0;
+z-index:30;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px;
+background:#000c;
+}
+.modal.show{display:flex}
+.modal-box{
+width:min(450px,100%);
+max-height:90vh;
+overflow:auto;
+padding:24px;
+border:1px solid var(--gold);
+border-radius:12px;
+background:#171717;
+}
+.modal-box h2{color:var(--lightgold);margin-bottom:14px}
+.modal-box input,.modal-box select{
+width:100%;
+padding:12px;
+margin:7px 0;
+border:1px solid #555;
+border-radius:6px;
+background:#080808;
+color:#fff;
+}
+.close-row{text-align:right;margin-bottom:8px}
+.close-row button{background:none;border:0;color:#fff;font-size:22px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:11px;border-bottom:1px solid #444;text-align:left}
+th{color:var(--lightgold)}
+.badge{
+display:inline-block;
+padding:3px 8px;
+border-radius:12px;
+background:#35280d;
+color:var(--lightgold);
+font-size:12px;
+}
+@media(max-width:850px){
+.hero-inner{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(3,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+.logo h1{font-size:20px}
+.hero{padding:38px 0}
+.products{gap:9px}
+.product-image{height:120px}
+.categories{grid-template-columns:repeat(2,1fr)}
+.form-grid,.footer-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+.nav a{padding:9px;font-size:12px}
+.search{min-width:100%}
+.header-actions{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<div class="container">
+<span>🌍 Buy • Sell • Grow Globally</span>
+<span>Worldwide Marketplace | WhatsApp: 0312 9438890</span>
+</div>
+</div>
+
+<header class="header">
+<div class="container header-inner">
+<a href="#" class="logo">
+<span class="logo-icon">🌐</span>
+<span>
+<h1>My Global Market</h1>
+<small>Shop Worldwide</small>
+</span>
+</a>
+
+<form class="search" onsubmit="searchProducts(event)">
+<input id="searchInput" placeholder="Search products worldwide...">
+<button type="submit">🔍</button>
+</form>
+
+<div class="header-actions">
+<button class="btn" onclick="openModal('loginModal')">Login</button>
+<button class="btn btn-gold" onclick="openModal('registerModal')">Register</button>
+</div>
+</div>
+</header>
+
+<nav class="nav">
+<div class="container nav-inner">
+<a class="active" href="#">⌂ Home</a>
+<a href="#categories">All Categories</a>
+<a href="#shops">Our Shops</a>
+<a href="#products">Best Deals</a>
+<a href="#seller">Sell on Market</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact Us</a>
+<a href="#cart">🛒 My Cart (<span id="cartCount">0</span>)</a>
+</div>
+</nav>
+
+<main>
+
+<section class="hero">
+<div class="container hero-inner">
+<div>
+<p class="gold">YOUR GLOBAL SHOPPING & SELLING PLATFORM</p>
+<h2>My Global Market</h2>
+<p>Buy • Sell • Grow Globally</p>
+<p>Shop worldwide. Discover sellers. Grow your business across borders.</p>
+<a href="#products" class="btn btn-gold">Start Shopping Now →</a>
+<a href="#seller" class="btn">Become a Seller</a>
+</div>
+<div class="hero-visual">
+<div class="globe">🌍</div>
+<strong>SHOP THE WORLD</strong>
+<p>One Marketplace. Worldwide Opportunities.</p>
+<div class="commission">10%<br><small>Platform Commission</small></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="categories">
+<div class="container">
+<h2 class="section-title">Explore Categories</h2>
+<div class="categories">
+<a class="category" href="#products" onclick="filterCategory('Fashion')"><span>👕</span><strong>Fashion & Clothing</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Electronics')"><span>📱</span><strong>Electronics & Mobiles</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Home')"><span>🏠</span><strong>Home & Living</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Computers')"><span>💻</span><strong>Computers & Accessories</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Beauty')"><span>💄</span><strong>Beauty & Personal Care</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Sports')"><span>⚽</span><strong>Sports & Fitness</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Automobiles')"><span>🚗</span><strong>Automobiles & Bikes</strong></a>
+<a class="category" href="#products" onclick="filterCategory('Toys')"><span>🧸</span><strong>Toys & Games</strong></a>
+<a class="category" href="#products" onclick="filterCategory('All')"><span>🛍️</span><strong>More Categories</strong></a>
+</div>
+</div>
+</section>
+
+<section class="features">
+<div class="container feature-grid">
+<div class="feature"><span>🛡️</span><h3>Secure Payments</h3><p>Payment gateway connection planned</p></div>
+<div class="feature"><span>🌍</span><h3>Worldwide Shopping</h3><p>Global marketplace access</p></div>
+<div class="feature"><span>🤝</span><h3>Trusted Sellers</h3><p>Seller approval workflow</p></div>
+<div class="feature"><span>🎧</span><h3>Customer Support</h3><p>Contact our support team</p></div>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="container">
+<h2 class="section-title">Featured Products</h2>
+<p class="section-sub">Discover products from marketplace sellers</p>
+
+<div class="filters">
+<button class="selected" onclick="filterCategory('All',this)">All</button>
+<button onclick="filterCategory('Fashion',this)">Fashion</button>
+<button onclick="filterCategory('Electronics',this)">Electronics</button>
+<button onclick="filterCategory('Home',this)">Home</button>
+<button onclick="filterCategory('Beauty',this)">Beauty</button>
+<button onclick="filterCategory('Sports',this)">Sports</button>
+</div>
+
+<div class="products" id="productGrid"></div>
+</div>
+</section>
+
+<section class="section" id="shops">
+<div class="container">
+<h2 class="section-title">Our Global Shops</h2>
+<div class="panel">
+<h3>Marketplace Seller Directory</h3>
+<p class="muted">Seller shops will appear here after registration and admin approval.</p>
+<div id="shopDirectory" class="notice">No approved seller shops have been added yet.</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="seller">
+<div class="container">
+<h2 class="section-title">Become a Seller</h2>
+<div class="panel">
+<h3>Open Your Online Shop</h3>
+<p class="muted">Apply to sell products on My Global Market.</p>
+<div class="notice">
+Seller shop opening fee: PKR 1,000 minimum. Payment collection will be connected after gateway setup.
+</div>
+<form id="sellerForm" class="form-grid">
+<div class="field">
+<label>Full Name</label>
+<input id="sellerName" required placeholder="Your full name">
+</div>
+<div class="field">
+<label>Shop Name</label>
+<input id="shopName" required placeholder="Your shop name">
+</div>
+<div class="field">
+<label>Email Address</label>
+<input id="sellerEmail" type="email" required placeholder="Email address">
+</div>
+<div class="field">
+<label>Phone / WhatsApp</label>
+<input id="sellerPhone" required placeholder="Phone number">
+</div>
+<div class="field">
+<label>Country</label>
+<input id="sellerCountry" required placeholder="Country">
+</div>
+<div class="field">
+<label>Shop Category</label>
+<select id="sellerCategory" required>
+<option value="">Select category</option>
+<option>Fashion</option>
+<option>Electronics</option>
+<option>Home</option>
+<option>Beauty</option>
+<option>Sports</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field full">
+<label>Shop Description</label>
+<textarea id="shopDescription" placeholder="Describe your shop"></textarea>
+</div>
+<div class="full">
+<button class="btn btn-gold" type="submit">Submit Seller Application</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section" id="addProduct">
+<div class="container">
+<h2 class="section-title">List a Product</h2>
+<div class="panel">
+<h3>Seller Product Upload</h3>
+<div class="notice">This starter version displays products in this browser only. Secure seller login and database storage will be connected in the backend stage.</div>
+<form id="productForm" class="form-grid">
+<div class="field">
+<label>Product Name</label>
+<input id="newProductName" required>
+</div>
+<div class="field">
+<label>Price (PKR)</label>
+<input id="newProductPrice" type="number" min="1" required>
+</div>
+<div class="field">
+<label>Category</label>
+<select id="newProductCategory" required>
+<option value="">Choose category</option>
+<option>Fashion</option>
+<option>Electronics</option>
+<option>Home</option>
+<option>Computers</option>
+<option>Beauty</option>
+<option>Sports</option>
+<option>Automobiles</option>
+<option>Toys</option>
+</select>
+</div>
+<div class="field">
+<label>Product Emoji / Icon</label>
+<input id="newProductIcon" placeholder="📦">
+</div>
+<div class="field full">
+<label>Product Description</label>
+<textarea id="newProductDescription"></textarea>
+</div>
+<div class="full">
+<button class="btn btn-gold" type="submit">Add Product to Preview</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section" id="cart">
+<div class="container">
+<h2 class="section-title">My Shopping Cart</h2>
+<div class="panel">
+<div id="cartItems"><p class="muted">Your cart is currently empty.</p></div>
+<div class="cart-total" id="cartTotal">Total: PKR 0</div>
+<button class="btn btn-gold" onclick="checkout()">Proceed to Checkout</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="orders">
+<div class="container">
+<h2 class="section-title">Order Tracking</h2>
+<div class="panel">
+<h3>Track Your Orders</h3>
+<p class="muted">Order tracking will become active after backend and payment integration.</p>
+<div class="field">
+<label>Order Reference</label>
+<input id="orderReference" placeholder="Enter order reference">
+</div>
+<button class="btn btn-gold" style="margin-top:12px" onclick="trackOrder()">Track Order</button>
+<p id="trackingResult" class="notice hidden"></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="admin">
+<div class="container">
+<h2 class="section-title">Owner / Super Admin Area</h2>
+<div class="panel">
+<h3>Marketplace Management Preview</h3>
+<div class="notice">
+Owner: Shehzad Khan | Role: Super Admin | Platform commission setting: 10%.
+This is a front-end preview, not a secure admin login.
+</div>
+<div class="stats">
+<div class="stat"><strong id="adminProducts">0</strong>Products</div>
+<div class="stat"><strong id="adminSellers">0</strong>Seller Applications</div>
+<div class="stat"><strong id="adminSales">0</strong>Demo Sales</div>
+</div>
+<h3 style="margin-top:22px">Commission Calculator</h3>
+<div class="form-grid">
+<div class="field">
+<label>Sale Amount (PKR)</label>
+<input type="number" id="saleAmount" value="10000" min="0" oninput="calculateCommission()">
+</div>
+<div class="field">
+<label>Platform Commission</label>
+<input value="10%" readonly>
+</div>
+</div>
+<div class="notice" id="commissionResult">Platform commission: PKR 1,000 | Seller amount: PKR 9,000</div>
+<h3>Seller Applications</h3>
+<div id="sellerApplications" class="notice">No applications received.</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+<h2 class="section-title">About My Global Market</h2>
+<div class="panel">
+<h3>Buy • Sell • Grow Globally</h3>
+<p>My Global Market is designed as a worldwide marketplace where customers can discover products and sellers can build their online shops.</p>
+<p style="margin-top:12px">Our goal is to connect buyers and sellers through a convenient, transparent and accessible shopping platform.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+<h2 class="section-title">Contact Us</h2>
+<div class="panel">
+<h3>Platform Owner</h3>
+<p><strong class="gold">Shehzad Khan</strong></p>
+<p>Management Audit Officer</p>
+<p>WhatsApp: 0312 9438890</p>
+<p>Facebook: My Global Market</p>
+<p style="margin-top:12px">
+<a class="btn btn-gold" href="https://wa.me/923129438890" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<a class="btn" href="https://www.facebook.com/share/1JS2rJkA2K/" target="_blank" rel="noopener">Follow on Facebook</a>
+</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<h3>My Global Market</h3>
+<p>Buy • Sell • Grow Globally</p>
+<p>Shop Worldwide</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="#products">Shop Products</a>
+<a href="#categories">Categories</a>
+<a href="#seller">Become a Seller</a>
+<a href="#orders">Track Orders</a>
+</div>
+<div>
+<h3>Customer Support</h3>
+<a href="#contact">Contact Us</a>
+<a href="https://wa.me/923129438890">WhatsApp Support</a>
+<a href="https://www.facebook.com/share/1JS2rJkA2K/">Facebook Page</a>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> My Global Market. All rights reserved.
+</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/923129438890" target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<div class="close-row"><button onclick="closeModal('loginModal')">×</button></div>
+<h2>Login</h2>
+<form onsubmit="demoLogin(event)">
+<input type="email" placeholder="Email address" required>
+<input type="password" placeholder="Password" required>
+<button class="btn btn-gold" type="submit">Login</button>
+</form>
+<p class="muted" style="margin-top:12px;font-size:12px">Demo interface only. Real account authentication requires backend setup.</p>
+</div>
+</div>
+
+<div class="modal" id="registerModal">
+<div class="modal-box">
+<div class="close-row"><button onclick="closeModal('registerModal')">×</button></div>
+<h2>Create Account</h2>
+<form onsubmit="demoRegister(event)">
+<input placeholder="Full name" required>
+<input type="email" placeholder="Email address" required>
+<input type="password" placeholder="Create password" required>
+<select required>
+<option value="">Choose account type</option>
+<option>Buyer</option>
+<option>Seller</option>
+</select>
+<button class="btn btn-gold" type="submit">Create Account</button>
+</form>
+<p class="muted" style="margin-top:12px;font-size:12px">Demo interface only. Secure registration will require backend authentication.</p>
+</div>
+</div>
+
+<script>
+"use strict";
+
+/* MARKETPLACE SETTINGS */
+const MARKET = {
+ name:"My Global Market",
+ commissionRate:0.10,
+ shopOpeningFee:1000,
+ currency:"PKR"
+};
+
+/* DEMO PRODUCT DATA */
+let products = [
+{id:1,name:"Premium Fashion Shirt",price:2500,category:"Fashion",icon:"👕",description:"Premium everyday fashion."},
+{id:2,name:"Smart Mobile Phone",price:35000,category:"Electronics",icon:"📱",description:"Modern smartphone."},
+{id:3,name:"Home Decor Set",price:4200,category:"Home",icon:"🏠",description:"Elegant home accessories."},
+{id:4,name:"Laptop Accessories",price:5500,category:"Computers",icon:"💻",description:"Useful computer accessories."},
+{id:5,name:"Beauty Care Kit",price:1800,category:"Beauty",icon:"💄",description:"Personal care collection."},
+{id:6,name:"Sports Equipment",price:3200,category:"Sports",icon:"⚽",description:"Fitness and sports product."},
+{id:7,name:"Travel Backpack",price:2800,category:"Fashion",icon:"🎒",description:"Everyday travel backpack."},
+{id:8,name:"Wireless Headphones",price:6500,category:"Electronics",icon:"🎧",description:"Wireless audio accessory."}
+];
+
+let cart = [];
+let sellers = [];
+let orders = [];
+let demoSales = 0;
+
+/* HELPERS */
+function money(amount){
+ return MARKET.currency+" "+Number(amount||0).toLocaleString("en-PK");
+}
+function safeText(value){
+ return String(value).replace(/[&<>"']/g,function(char){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+ });
+}
+
+/* PRODUCT DISPLAY */
+function renderProducts(list=products){
+ const grid=document.getElementById("productGrid");
+ if(!list.length){
+  grid.innerHTML='<div class="panel">No products found.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(product=>`
+ <article class="product">
+  <div class="product-image">${safeText(product.icon||"📦")}</div>
+  <div class="product-info">
+   <h3>${safeText(product.name)}</h3>
+   <p>${safeText(product.category)} | Marketplace listing</p>
+   <p>${safeText(product.description||"")}</p>
+   <div class="price">${money(product.price)}</div>
+   <button class="btn btn-gold" onclick="addToCart(${Number(product.id)})">Add to Cart</button>
+  </div>
+ </article>
+ `).join("");
+ updateAdmin();
+}
+
+function filterCategory(category,button){
+ const filtered=category==="All"?products:
+ products.filter(item=>item.category.toLowerCase()===category.toLowerCase());
+ document.querySelectorAll(".filters button").forEach(btn=>btn.classList.remove("selected"));
+ if(button)button.classList.add("selected");
+ renderProducts(filtered);
+}
+
+function searchProducts(event){
+ event.preventDefault();
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const results=products.filter(item=>
+ item.name.toLowerCase().includes(query)||
+ item.category.toLowerCase().includes(query)||
+ (item.description||"").toLowerCase().includes(query)
+ );
+ renderProducts(results);
+ document.getElementById("products").scrollIntoView();
+}
+
+/* CART */
+function addToCart(id){
+ const product=products.find(item=>item.id===id);
+ if(!product)return;
+ const existing=cart.find(item=>item.id===id);
+ if(existing)existing.quantity++;
+ else cart.push({...product,quantity:1});
+ renderCart();
+ alert("Product added to your cart.");
+}
+
+function removeFromCart(id){
+ cart=cart.filter(item=>item.id!==id);
+ renderCart();
+}
+
+function changeQuantity(id,amount){
+ const item=cart.find(product=>product.id===id);
+ if(!item)return;
+ item.quantity+=amount;
+ if(item.quantity<=0)removeFromCart(id);
+ else renderCart();
+}
+
+function cartSubtotal(){
+ return cart.reduce((total,item)=>total+item.price*item.quantity,0);
+}
+
+function renderCart(){
+ const holder=document.getElementById("cartItems");
+ document.getElementById("cartCount").textContent=
+ cart.reduce((sum,item)=>sum+item.quantity,0);
+
+ if(!cart.length){
+  holder.innerHTML='<p class="muted">Your cart is currently empty.</p>';
+ }else{
+  holder.innerHTML=cart.map(item=>`
+  <div class="cart-row">
+   <div>
+    <strong>${safeText(item.name)}</strong><br>
+    <span class="muted">${money(item.price)} each</span>
+   </div>
+   <div>
+    <button class="btn btn-small" onclick="changeQuantity(${item.id},-1)">−</button>
+    ${item.quantity}
+    <button class="btn btn-small" onclick="changeQuantity(${item.id},1)">+</button>
+    <button class="btn btn-small" onclick="removeFromCart(${item.id})">Remove</button>
+   </div>
+  </div>`).join("");
+ }
+ document.getElementById("cartTotal").textContent="Total: "+money(cartSubtotal());
+}
+
+function checkout(){
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
+ alert("Checkout preview only. No payment has been taken. Connect a secure payment gateway and backend before accepting real orders.");
+}
+
+/* SELLER APPLICATION */
+document.getElementById("sellerForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const seller={
+  id:Date.now(),
+  name:document.getElementById("sellerName").value.trim(),
+  shop:document.getElementById("shopName").value.trim(),
+  email:document.getElementById("sellerEmail").value.trim(),
+  phone:document.getElementById("sellerPhone").value.trim(),
+  country:document.getElementById("sellerCountry").value.trim(),
+  category:document.getElementById("sellerCategory").value,
+  description:document.getElementById("shopDescription").value.trim(),
+  status:"Pending"
+ };
+ sellers.push(seller);
+ this.reset();
+ renderSellers();
+ alert("Seller application saved in this browser preview. It has not been sent to a live server.");
+});
+
+function renderSellers(){
+ const holder=document.getElementById("sellerApplications");
+ if(!sellers.length){
+  holder.textContent="No applications received.";
+ }else{
+  holder.innerHTML=sellers.map(seller=>`
+  <div class="cart-row">
+   <div><strong>${safeText(seller.shop)}</strong><br>
+   ${safeText(seller.name)} — ${safeText(seller.country)}<br>
+   <span class="muted">${safeText(seller.email)} | ${safeText(seller.phone)}</span></div>
+   <span class="badge">${seller.status}</span>
+  </div>`).join("");
+ }
+ updateAdmin();
+}
+
+/* ADD PRODUCT PREVIEW */
+document.getElementById("productForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const product={
+  id:Date.now(),
+  name:document.getElementById("newProductName").value.trim(),
+  price:Number(document.getElementById("newProductPrice").value),
+  category:document.getElementById("newProductCategory").value,
+  icon:document.getElementById("newProductIcon").value.trim()||"📦",
+  description:document.getElementById("newProductDescription").value.trim()
+ };
+ if(!product.name||product.price<=0){
+  alert("Please enter a valid product name and price.");
+  return;
+ }
+ products.unshift(product);
+ this.reset();
+ renderProducts();
+ alert("Product added to this browser preview. It is not yet published to a live marketplace.");
+ document.getElementById("products").scrollIntoView();
+});
+
+/* COMMISSION CALCULATOR */
+function calculateCommission(){
+ const sale=Math.max(0,Number(document.getElementById("saleAmount").value)||0);
+ const commission=sale*MARKET.commissionRate;
+ const sellerAmount=sale-commission;
+ document.getElementById("commissionResult").textContent=
+ "Platform commission: "+money(commission)+
+ " | Seller amount: "+money(sellerAmount);
+}
+
+/* ADMIN PREVIEW */
+function updateAdmin(){
+ document.getElementById("adminProducts").textContent=products.length;
+ document.getElementById("adminSellers").textContent=sellers.length;
+ document.getElementById("adminSales").textContent=demoSales;
+}
+
+/* ORDER TRACKING PREVIEW */
+function trackOrder(){
+ const ref=document.getElementById("orderReference").value.trim();
+ const result=document.getElementById("trackingResult");
+ result.classList.remove("hidden");
+ if(!ref){
+  result.textContent="Please enter an order reference.";
+  return;
+ }
+ const order=orders.find(item=>item.reference===ref);
+ result.textContent=order?
+ "Order "+order.reference+" status: "+order.status:
+ "No order found in this browser preview. Live tracking requires backend setup.";
+}
+
+/* MODALS */
+function openModal(id){
+ document.getElementById(id).classList.add("show");
+}
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",function(event){
+  if(event.target===modal)modal.classList.remove("show");
+ });
+});
+
+function demoLogin(event){
+ event.preventDefault();
+ alert("Login screen preview only. Secure login is not connected yet.");
+ closeModal("loginModal");
+}
+function demoRegister(event){
+ event.preventDefault();
+ alert("Registration screen preview only. Real accounts require secure backend authentication.");
+ closeModal("registerModal");
+}
+
+/* INITIALIZE */
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();
+renderCart();
+updateAdmin();
+calculateCommission();
+</script>
+
+</body>
+</html>
