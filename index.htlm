@@ -3,227 +3,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Global Market | Easypaisa + Firebase</title>
+<meta name="theme-color" content="#080808">
+<title>My Global Market | Shop Worldwide</title>
+<meta name="description" content="My Global Market - Buy, Sell and Grow Globally. A worldwide marketplace for buyers and sellers.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --gold-light:#ffe28a;--gold-main:#d4a338;--gold-dark:#8a6213;
-  --bg-dark:#070709;--bg-card:#121216;--white:#f8f6f0;--muted:#c9c2b2;
+--gold-light:#ffe28a;
+--gold:#d4a338;
+--gold-dark:#8a6213;
+--black:#080808;
+--card:#141414;
+--white:#ffffff;
+--muted:#bdbdbd;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg-dark);color:var(--white);font-family:Arial,sans-serif}
-header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#09090b;border-bottom:1px solid #4b3917}
-.brand h1{margin:0;font-size:22px;color:var(--gold-light)}
-.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.manager{text-align:right;color:var(--gold-light);font-size:13px}
-.manager span{display:block;color:var(--muted);margin-top:4px}
-nav{background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-main));padding:12px 5%;display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:#171107;font-weight:bold;text-decoration:none;font-size:14px}
-section{padding:30px 5%;max-width:960px;margin:auto}
-h2{color:var(--gold-light);text-align:center}
-.card{background:var(--bg-card);border:1px solid #493719;border-radius:12px;padding:20px;margin-bottom:20px}
-.notice{background:#1b160c;border:1px solid var(--gold-main);border-radius:8px;padding:12px;color:var(--gold-light);font-size:14px;line-height:1.6;margin-bottom:14px}
-label{display:block;margin:10px 0 5px;color:var(--gold-light);font-size:14px}
-input,select,textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #65502b;background:#17171b;color:#fff;font-size:15px}
-.btn{background:linear-gradient(120deg,var(--gold-light),var(--gold-main));color:#171107;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:12px}
-.btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--gold-main);padding:10px 16px;border-radius:7px;cursor:pointer;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.order-row{border-bottom:1px solid #403117;padding:10px 0;font-size:14px}
-.small{font-size:12px;color:var(--muted)}
-.highlight{color:var(--gold-light);font-weight:bold}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Poppins,Arial,sans-serif;
+background:#f8f7f3;color:#181818;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+.topbar{
+background:var(--gold);color:#080808;
+padding:9px 4%;display:flex;
+justify-content:space-between;gap:10px;
+flex-wrap:wrap;font-size:12px;font-weight:600;
+}
+.header{
+background:var(--black);color:white;
+padding:17px 4%;display:flex;
+align-items:center;justify-content:space-between;
+gap:18px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-size:38px;color:var(--gold)}
+.brand h1{
+font-family:"Playfair Display",serif;
+font-size:27px;color:white;
+}
+.brand h1 span{color:var(--gold)}
+.brand small{display:block;color:#ccc;font-size:11px}
+.search{
+display:flex;flex:1;max-width:480px;
+min-width:220px;
+}
+.search input{
+width:100%;padding:13px;
+border:0;border-radius:7px 0 0 7px;
+outline:none;font-size:13px;
+}
+.search button{
+border:0;background:var(--gold);
+padding:0 19px;font-size:18px;
+border-radius:0 7px 7px 0;
+}
+.header-actions{display:flex;gap:14px;align-items:center}
+.header-actions button{
+background:none;border:0;color:white;font-size:12px;
+}
+.header-actions span{display:block;font-size:20px}
+.nav{
+background:#111;color:white;
+display:flex;align-items:center;
+gap:23px;padding:13px 4%;
+flex-wrap:wrap;font-size:12px;
+}
+.nav a:hover{color:var(--gold)}
+.nav .open-shop{
+margin-left:auto;background:var(--gold);
+color:#111;padding:11px 17px;
+border-radius:5px;font-weight:700;
+}
+.hero{
+background:
+radial-gradient(circle at 75% 45%,#57400d 0%,#17130b 25%,#080808 65%);
+color:white;padding:65px 5%;
+display:grid;grid-template-columns:1.5fr 1fr;
+align-items:center;gap:35px;
+min-height:390px;
+}
+.hero h2{
+font-family:"Playfair Display",serif;
+font-size:clamp(35px,5vw,62px);
+line-height:1.15;color:var(--gold);
+}
+.hero h2 span{color:white}
+.hero .tagline{font-size:22px;margin:13px 0;color:#eee}
+.hero p{color:#ccc;max-width:540px;line-height:1.8}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.gold-btn,.outline-btn{
+padding:13px 23px;border-radius:6px;
+font-weight:700;border:1px solid var(--gold);
+}
+.gold-btn{background:var(--gold);color:#080808}
+.outline-btn{background:transparent;color:white}
+.globe{
+text-align:center;font-size:clamp(100px,17vw,190px);
+filter:drop-shadow(0 0 28px #c99a37);
+}
+.commission{
+background:#111;border:1px solid var(--gold);
+border-radius:12px;padding:22px;
+max-width:330px;margin:auto;text-align:center;
+}
+.commission h3{color:var(--gold);font-size:36px}
+.commission p{color:#ddd;margin:7px 0}
+.commission strong{color:white}
+.section{padding:45px 4%}
+.section-title{
+text-align:center;margin-bottom:28px;
+font-family:"Playfair Display",serif;
+font-size:30px;
+}
+.section-title span{color:var(--gold-dark)}
+.categories{
+display:grid;grid-template-columns:repeat(5,1fr);
+gap:15px;
+}
+.category{
+background:white;border:1px solid #e8dfcc;
+border-radius:10px;padding:20px 8px;
+text-align:center;cursor:pointer;
+transition:.2s;
+}
+.category:hover,.category.active{
+border-color:var(--gold);
+box-shadow:0 5px 18px #0001;
+transform:translateY(-3px);
+}
+.category div{font-size:32px;margin-bottom:8px}
+.category b{font-size:12px}
+.benefits{
+background:#111;color:white;
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;padding:24px 4%;text-align:center;
+}
+.benefits div{padding:10px}
+.benefits span{display:block;font-size:26px;margin-bottom:7px}
+.benefits strong{color:var(--gold);font-size:13px}
+.benefits small{display:block;color:#bbb;margin-top:5px}
+.product-section{background:#f1eee7}
+.product-grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.product{
+background:white;border:1px solid #e8e1d5;
+border-radius:10px;overflow:hidden;
+transition:.2s;
+}
+.product:hover{box-shadow:0 8px 25px #0002;transform:translateY(-3px)}
+.product img{width:100%;height:190px;object-fit:cover;background:#eee}
+.product-info{padding:15px}
+.product-info h3{font-size:15px}
+.product-info p{font-size:12px;color:#777;margin:6px 0}
+.price{font-size:20px;color:#987016;font-weight:800}
+.product-info button{
+background:#111;color:var(--gold);
+border:1px solid var(--gold);
+padding:10px;width:100%;margin-top:12px;
+border-radius:5px;font-weight:700;
+}
+.how{
+background:#111;color:white;
+padding:40px 4%;text-align:center;
+}
+.how h2{font-family:"Playfair Display";font-size:30px;color:var(--gold)}
+.steps{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:20px;margin-top:28px;
+}
+.steps div{padding:15px;border:1px solid #493812;border-radius:9px}
+.steps span{font-size:32px}
+.steps h3{color:var(--gold);font-size:14px;margin:10px 0}
+.steps p{font-size:12px;color:#bbb}
+.contact{
+background:#f8f7f3;padding:40px 5%;
+}
+.contact-card{
+max-width:700px;margin:auto;
+background:#111;color:white;
+border:1px solid var(--gold);
+border-radius:12px;padding:30px;text-align:center;
+}
+.contact-card h2{color:var(--gold);font-family:"Playfair Display";font-size:30px}
+.contact-card p{margin:9px;color:#ddd}
+.contact-card .gold-btn{display:inline-block;margin-top:15px}
+.footer{
+background:#080808;color:#bbb;
+padding:28px 5%;text-align:center;font-size:12px;
+border-top:2px solid var(--gold);
+}
+.footer strong{color:var(--gold)}
+.footer a{color:var(--gold)}
+.dialog{
+border:1px solid var(--gold);
+border-radius:12px;padding:25px;
+width:min(92%,450px);margin:auto;
+position:fixed;top:50%;left:50%;
+transform:translate(-50%,-50%);
+z-index:20;background:#151515;color:white;
+max-height:90vh;overflow:auto;
+}
+.dialog::backdrop{background:#000b}
+.dialog h2{color:var(--gold);margin-bottom:15px}
+.dialog input,.dialog select{
+width:100%;padding:12px;margin:7px 0;
+border-radius:5px;border:1px solid #aaa;
+}
+.dialog button{margin-top:10px}
+.close-btn{
+float:right;background:transparent;
+border:0;color:white;font-size:22px;
+}
+.cart-line{
+display:flex;justify-content:space-between;
+gap:10px;padding:10px 0;border-bottom:1px solid #444;
+}
+@media(max-width:750px){
+.header{justify-content:center}
+.search{order:3;max-width:none;width:100%}
+.hero{grid-template-columns:1fr;text-align:center;padding:45px 6%}
+.hero p{margin:auto}
+.hero-buttons{justify-content:center}
+.commission{margin:auto}
+.categories{grid-template-columns:repeat(2,1fr)}
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.benefits{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+.nav{gap:14px}
+.nav .open-shop{margin-left:0}
+}
+@media(max-width:420px){
+.product-grid{grid-template-columns:1fr}
+.brand h1{font-size:23px}
+}
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="brand">
-    <h1>🌍 My Global Market</h1>
-    <p>Buy • Sell • 5% Commission Protected Marketplace</p>
-  </div>
-  <div class="manager">
-    Management Officer: Shehzaad Khan
-    <span>WhatsApp / Easypaisa: 0312 9438890</span>
-  </div>
+<div class="topbar">
+<span>🌍 Pakistan • Gulf Countries • Europe • Worldwide Opportunities</span>
+<span>BUY • SELL • GROW GLOBALLY</span>
+</div>
+
+<header class="header">
+<div class="brand">
+<div class="logo">🌍🛒</div>
+<div>
+<h1>My Global <span>Market</span></h1>
+<small>BUY • SELL • GROW GLOBALLY</small>
+</div>
+</div>
+
+<div class="search">
+<input id="searchInput" placeholder="Search products, shops and more...">
+<button onclick="renderProducts()">⌕</button>
+</div>
+
+<div class="header-actions">
+<button onclick="accountInfo()"><span>👤</span>Account</button>
+<button onclick="showCart()"><span>🛒</span>Cart (<b id="cartCount">0</b>)</button>
+</div>
 </header>
 
-<nav>
-  <a href="#order">Place Order (Escrow)</a>
-  <a href="#seller">Open Shop (PKR 1,000)</a>
-  <a href="#admin">Admin Ledger (Orders)</a>
+<nav class="nav">
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#selling">Sell on Market</a>
+<a href="#contact">Contact Us</a>
+<button class="open-shop" onclick="openShop()">＋ Open Your Shop</button>
 </nav>
 
-<section id="order">
-  <h2>Place Order — Commission First Payment</h2>
-  <div class="card">
-    <div class="notice">
-      <strong>Payment Instruction (Easypaisa Escrow):</strong><br>
-      Send <strong>100% order amount</strong> to Easypaisa: <strong>0312 9438890 (Shehzaad Khan)</strong>.<br>
-      Once verified, <strong>5% platform commission</strong> is deducted first and the remaining <strong>95%</strong> is released to the seller.
-    </div>
+<section class="hero">
+<div>
+<h2><span>My Global</span><br>Market</h2>
+<div class="tagline">Buy • Sell • Grow Globally</div>
+<p>A worldwide online marketplace where buyers and sellers connect. Discover products, grow your business and reach customers around the world.</p>
+<div class="hero-buttons">
+<a href="#products" class="gold-btn">🛍 Shop Now</a>
+<button class="outline-btn" onclick="openShop()">Start Selling →</button>
+</div>
+</div>
 
-    <label>Buyer Name</label>
-    <input id="buyerName" placeholder="Your full name">
-
-    <label>Seller / Shop Name</label>
-    <input id="sellerShop" placeholder="Shop name you are buying from">
-
-    <label>Seller Easypaisa / Bank Number (for 95% payout)</label>
-    <input id="sellerAccount" placeholder="e.g. 03XX-XXXXXXX">
-
-    <label>Product Details</label>
-    <input id="productName" placeholder="Product name & quantity">
-
-    <label>Total Order Amount (PKR)</label>
-    <input id="orderAmount" type="number" min="1" placeholder="e.g. 10000" oninput="calcSplit()">
-
-    <div id="splitPreview" class="notice" style="display:none;margin-top:12px"></div>
-
-    <label>Easypaisa Transaction ID (TID)</label>
-    <input id="paymentTid" placeholder="Enter your Easypaisa TID after sending payment">
-
-    <button class="btn" onclick="submitOrder()">Submit Order & Save to Firebase</button>
-    <p id="orderStatus" class="small"></p>
-  </div>
+<div>
+<div class="globe">🌍🛒</div>
+<div class="commission">
+<h3>10%</h3>
+<strong>Platform Commission</strong>
+<p>Sellers keep 90% of the sale amount before other applicable fees.</p>
+<p>🌎 Open your shop and sell worldwide.</p>
+</div>
+</div>
 </section>
 
-<section id="seller">
-  <h2>Open a Shop (Entry Fee: PKR 1,000)</h2>
-  <div class="card">
-    <div class="notice">
-      Shop opening entry fee: <strong>PKR 1,000</strong> (one-time) + <strong>5% commission</strong> on sales.<br>
-      Send PKR 1,000 to Easypaisa <strong>0312 9438890</strong> and enter TID below.
-    </div>
-    <label>Shopkeeper Name</label>
-    <input id="shopOwner" placeholder="Full name">
-    <label>Shop Name</label>
-    <input id="newShopName" placeholder="Your shop name">
-    <label>Easypaisa Number (for receiving 95% payouts)</label>
-    <input id="shopPayoutNo" placeholder="03XX-XXXXXXX">
-    <label>PKR 1,000 Fee TID</label>
-    <input id="shopFeeTid" placeholder="Transaction ID">
-    <button class="btn" onclick="submitShop()">Submit Shop Application</button>
-  </div>
+<section class="section" id="categories">
+<h2 class="section-title">Shop by <span>Category</span></h2>
+<div class="categories">
+<div class="category active" onclick="filterCategory('All',this)"><div>▦</div><b>All Categories</b></div>
+<div class="category" onclick="filterCategory('Electronics',this)"><div>💻</div><b>Electronics</b></div>
+<div class="category" onclick="filterCategory('Fashion',this)"><div>👕</div><b>Fashion</b></div>
+<div class="category" onclick="filterCategory('Home',this)"><div>🏠</div><b>Home & Living</b></div>
+<div class="category" onclick="filterCategory('Beauty',this)"><div>💄</div><b>Beauty</b></div>
+<div class="category" onclick="filterCategory('Sports',this)"><div>⚽</div><b>Sports</b></div>
+<div class="category" onclick="filterCategory('Automotive',this)"><div>🚗</div><b>Automotive</b></div>
+<div class="category" onclick="filterCategory('Jewelry',this)"><div>💍</div><b>Jewelry</b></div>
+<div class="category" onclick="filterCategory('Baby',this)"><div>🧸</div><b>Baby & Kids</b></div>
+<div class="category" onclick="filterCategory('Other',this)"><div>🛍️</div><b>More Products</b></div>
+</div>
 </section>
 
-<section id="admin">
-  <h2>Admin Order Ledger (Commission Tracker)</h2>
-  <div class="card">
-    <p class="small">Orders saved in Firebase appear here with automatic 5% commission and 95% seller payout calculation.</p>
-    <button class="btn-outline" onclick="loadOrders()">Refresh Orders from Firebase</button>
-    <div id="ordersList" style="margin-top:14px">Loading orders...</div>
-  </div>
+<section class="benefits">
+<div><span>🛡️</span><strong>Safe Shopping</strong><small>Shop with confidence</small></div>
+<div><span>🌍</span><strong>Worldwide Market</strong><small>Global opportunities</small></div>
+<div><span>🤝</span><strong>Trusted Sellers</strong><small>Buy and sell</small></div>
+<div><span>🎧</span><strong>Customer Support</strong><small>We're here to help</small></div>
 </section>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<section class="section product-section" id="products">
+<h2 class="section-title">⭐ Featured <span>Products</span></h2>
+<div class="product-grid" id="productGrid"></div>
+</section>
 
-// 👇 یہاں اپنے Firebase پروجیکٹ کی Keys لگائیں
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+<section class="how" id="selling">
+<h2>How My Global Market Works</h2>
+<div class="steps">
+<div><span>👤</span><h3>Create Account</h3><p>Join the marketplace.</p></div>
+<div><span>🏪</span><h3>Open Your Shop</h3><p>List your products.</p></div>
+<div><span>📦</span><h3>Receive Orders</h3><p>Connect with buyers.</p></div>
+<div><span>💰</span><h3>Earn Globally</h3><p>Keep 90% before applicable fees.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Our <span>Commission</span></h2>
+<div class="commission">
+<h3>10%</h3>
+<strong>My Global Market Platform Fee</strong>
+<p>90% seller share before other applicable fees.</p>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="contact-card">
+<h2>Contact My Global Market</h2>
+<p><strong>Shehzad Khan</strong></p>
+<p>Management Audit Officer</p>
+<p>📱 WhatsApp: 0312 9438890</p>
+<a class="gold-btn" href="https://wa.me/923129438890" target="_blank">Chat on WhatsApp</a>
+<p style="margin-top:20px">
+<a href="https://www.facebook.com/share/1JS2rJkA2K/" target="_blank">🌐 Follow on Facebook</a>
+</p>
+</div>
+</section>
+
+<footer class="footer">
+<strong>MY GLOBAL MARKET</strong>
+<p>Buy • Sell • Grow Globally</p>
+<p>Worldwide Shopping & Selling Marketplace</p>
+<p>© 2026 My Global Market. All Rights Reserved.</p>
+</footer>
+
+<dialog class="dialog" id="shopDialog">
+<button class="close-btn" onclick="shopDialog.close()">×</button>
+<h2>Open Your Shop</h2>
+<p>Enter your product details.</p>
+<form id="productForm">
+<input id="sellerProduct" placeholder="Product name" required>
+<select id="sellerCategory">
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home</option>
+<option>Beauty</option>
+<option>Sports</option>
+<option>Automotive</option>
+<option>Jewelry</option>
+<option>Baby</option>
+<option>Other</option>
+</select>
+<input id="sellerPrice" type="number" min="1" placeholder="Price" required>
+<input id="sellerImage" type="url" placeholder="Product image URL">
+<button class="gold-btn" type="submit">Add Product</button>
+</form>
+<p style="font-size:11px;color:#bbb;margin-top:12px">Product listings entered here are currently saved in this browser only.</p>
+</dialog>
+
+<dialog class="dialog" id="cartDialog">
+<button class="close-btn" onclick="cartDialog.close()">×</button>
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotal" style="margin-top:15px;color:#ffe28a"></h3>
+<button class="gold-btn" onclick="sendOrder()">Send Order Request on WhatsApp</button>
+</dialog>
+
+<script>
+const starterProducts=[
+{id:1,name:"Smartphone",category:"Electronics",price:299,image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+{id:2,name:"Laptop",category:"Electronics",price:599,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"},
+{id:3,name:"Wireless Headphones",category:"Electronics",price:49,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{id:4,name:"Men's Watch",category:"Fashion",price:39,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:5,name:"Women's Handbag",category:"Fashion",price:45,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+{id:6,name:"Wireless Earbuds",category:"Electronics",price:29,image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600"}
+];
+
+let products=[...starterProducts];
+let cart=JSON.parse(localStorage.getItem("mgm_cart")||"[]");
+let currentCategory="All";
+
+function renderProducts(){
+const query=document.getElementById("searchInput").value.toLowerCase();
+const grid=document.getElementById("productGrid");
+const filtered=products.filter(p=>
+(currentCategory==="All"||p.category===currentCategory)&&
+p.name.toLowerCase().includes(query)
+);
+grid.innerHTML="";
+if(!filtered.length){
+grid.innerHTML="<p>No products found.</p>";
+return;
+}
+filtered.forEach(p=>{
+const card=document.createElement("div");
+card.className="product";
+card.innerHTML=`
+<img src="${p.image||""}" alt="${p.name}" onerror="this.style.display='none'">
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">$${Number(p.price).toFixed(2)}</div>
+<button onclick="addToCart(${p.id})">Add to Cart 🛒</button>
+</div>`;
+grid.appendChild(card);
+});
+}
+
+function filterCategory(category,element){
+currentCategory=category;
+document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+element.classList.add("active");
+renderProducts();
+}
+
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+cart.push(p);
+localStorage.setItem("mgm_cart",JSON.stringify(cart));
+updateCart();
+alert("Product added to cart!");
+}
+
+function updateCart(){
+document.getElementById("cartCount").textContent=cart.length;
+}
+
+function showCart(){
+const box=document.getElementById("cartItems");
+box.innerHTML="";
+let total=0;
+cart.forEach((p,i)=>{
+total+=Number(p.price);
+box.innerHTML+=`
+<div class="cart-line">
+<span>${p.name} - $${Number(p.price).toFixed(2)}</span>
+<button onclick="removeCart(${i})">Remove</button>
+</div>`;
+});
+document.getElementById("cartTotal").textContent="Total: $"+total.toFixed(2);
+document.getElementById("cartDialog").showModal();
+}
+
+function removeCart(index){
+cart.splice(index,1);
+localStorage.setItem("mgm_cart",JSON.stringify(cart));
+updateCart();
+showCart();
+}
+
+function sendOrder(){
+if(!cart.length){alert("Your cart is empty.");return;}
+let total=cart.reduce((s,p)=>s+Number(p.price),0);
+let message="My Global Market Order Request:%0A";
+cart.forEach(p=>message+=encodeURIComponent(p.name+" - $"+p.price)+"%0A");
+message+="Total: $"+total.toFixed(2);
+window.open("https://wa.me/923129438890?text="+message,"_blank");
+}
+
+function openShop(){
+document.getElementById("shopDialog").showModal();
+}
+
+document.getElementById("productForm").addEventListener("submit",function(e){
+e.preventDefault();
+const product={
+id:Date.now(),
+name:document.getElementById("sellerProduct").value.trim(),
+category:document.getElementById("sellerCategory").value,
+price:Number(document.getElementById("sellerPrice").value),
+image:document.getElementById("sellerImage").value
 };
+products.push(product);
+const saved=JSON.parse(localStorage.getItem("mgm_products")||"[]");
+saved.push(product);
+localStorage.setItem("mgm_products",JSON.stringify(saved));
+renderProducts();
+this.reset();
+document.getElementById("shopDialog").close();
+alert("Product added in this browser.");
+});
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const WHATSAPP = "923129438890";
-const COMMISSION_RATE = 0.05;
+function accountInfo(){
+alert("Buyer and seller account registration requires Firebase account configuration.");
+}
 
-window.calcSplit = function() {
-  const amt = Number(document.getElementById("orderAmount").value || 0);
-  const box = document.getElementById("splitPreview");
-  if (amt > 0) {
-    const comm = Math.round(amt * COMMISSION_RATE);
-    const sellerPay = amt - comm;
-    box.style.display = "block";
-    box.innerHTML = `Total Paid: <strong>PKR ${amt.toLocaleString()}</strong> | Your Commission (5%): <strong>PKR ${comm.toLocaleString()}</strong> | Seller Payout (95%): <strong>PKR ${sellerPay.toLocaleString()}</strong>`;
-  } else {
-    box.style.display = "none";
-  }
-};
-
-window.submitOrder = async function() {
-  const buyerName = document.getElementById("buyerName").value.trim();
-  const sellerShop = document.getElementById("sellerShop").value.trim();
-  const sellerAccount = document.getElementById("sellerAccount").value.trim();
-  const productName = document.getElementById("productName").value.trim();
-  const totalAmount = Number(document.getElementById("orderAmount").value);
-  const paymentTid = document.getElementById("paymentTid").value.trim();
-
-  if (!buyerName || !sellerShop || !productName || !totalAmount || !paymentTid) {
-    alert("براہ کرم تمام خانے اور Easypaisa TID درج کریں۔");
-    return;
-  }
-
-  const commission = Math.round(totalAmount * COMMISSION_RATE);
-  const sellerPayout = totalAmount - commission;
-
-  try {
-    await addDoc(collection(db, "orders"), {
-      buyerName, sellerShop, sellerAccount, productName,
-      totalAmount, commission, sellerPayout, paymentTid,
-      status: "Pending Verification",
-      createdAt: serverTimestamp()
-    });
-    document.getElementById("orderStatus").textContent = "آرڈر Firebase میں محفوظ ہو گیا ہے!";
-    const msg = `New Order - My Global Market\nBuyer: ${buyerName}\nShop: ${sellerShop}\nProduct: ${productName}\nTotal: PKR ${totalAmount}\n5% Commission: PKR ${commission}\n95% Seller Payout: PKR ${sellerPayout}\nSeller Acct: ${sellerAccount}\nEasypaisa TID: ${paymentTid}`;
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-    window.loadOrders();
-  } catch (e) {
-    alert("Firebase error: پہلے firebaseConfig میں اپنی Keys لگائیں۔");
-  }
-};
-
-window.submitShop = async function() {
-  const owner = document.getElementById("shopOwner").value.trim();
-  const shopName = document.getElementById("newShopName").value.trim();
-  const payoutNo = document.getElementById("shopPayoutNo").value.trim();
-  const feeTid = document.getElementById("shopFeeTid").value.trim();
-
-  if (!owner || !shopName || !payoutNo || !feeTid) {
-    alert("براہ کرم دکان کی تمام تفصیلات اور 1000 روپے فیس کا TID درج کریں۔");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "shops"), {
-      owner, shopName, payoutNo, entryFee: 1000, feeTid,
-      status: "Pending Approval",
-      createdAt: serverTimestamp()
-    });
-    const msg = `Shop Application (PKR 1,000 Fee Paid)\nOwner: ${owner}\nShop: ${shopName}\nPayout No: ${payoutNo}\nTID: ${feeTid}`;
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-  } catch (e) {
-    alert("Firebase error: پہلے firebaseConfig میں اپنی Keys لگائیں۔");
-  }
-};
-
-window.loadOrders = async function() {
-  const el = document.getElementById("ordersList");
-  try {
-    const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
-    if (snap.empty) {
-      el.innerHTML = "<p class='small'>No orders yet.</p>";
-      return;
-    }
-    el.innerHTML = snap.docs.map(d => {
-      const o = d.data();
-      return `<div class="order-row">
-        <span class="highlight">${o.productName}</span> (${o.sellerShop}) — Buyer: ${o.buyerName}<br>
-        Total: PKR ${o.totalAmount} | <span class="highlight">5% Commission: PKR ${o.commission}</span> | Seller (95%): PKR ${o.sellerPayout} (${o.sellerAccount || "N/A"})<br>
-        <span class="small">TID: ${o.paymentTid} • Status: ${o.status}</span>
-      </div>`;
-    }).join("");
-  } catch (e) {
-    el.innerHTML = "<p class='small'>Firebase connect ہونے کے بعد تمام آرڈرز یہاں نظر آئیں گے۔</p>";
-  }
-};
-
-window.loadOrders();
+const savedProducts=JSON.parse(localStorage.getItem("mgm_products")||"[]");
+products=[...products,...savedProducts];
+updateCart();
+renderProducts();
 </script>
+
 </body>
 </html>
